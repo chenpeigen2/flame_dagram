@@ -13,7 +13,7 @@ import shutil
 currentDir = os.path.abspath(os.path.dirname(__file__))
 parentDir = os.path.abspath(os.path.join(os.getcwd(), ".."))
 parent_parent_Dir = os.path.abspath(os.path.join(os.getcwd(), "../.."))
-init_config_file_path = os.path.join(currentDir, ".config/init")
+init_config_file_path = os.path.join(currentDir, "config/init")
 package_name = "com.miui.home"
 record_duration = 10
 perf_data_name = "perf.data"
@@ -273,8 +273,9 @@ def check_local_python_version():
             m2 = re.match("(?P<version_integer>[\d]+)\.(?P<version_fractional>[\d]+)\S*", python_version)
             if m2:
                 dict = m2.groupdict()
-                verson_code = float("{}.{}".format(dict.get("version_integer"), dict.get("version_fractional")))
-                if verson_code >= 3.9:
+
+                if int(dict.get("version_integer")) >= 4 or \
+                        (int(dict.get("version_integer")) >= 3 and int(dict.get("version_fractional")) > 8):
                     python_version_3_9_p = True
     except BaseException as e:
         print("获取python版本异常退出", e)
