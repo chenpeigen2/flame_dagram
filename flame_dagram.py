@@ -195,7 +195,7 @@ def modify_report_html_py(report_html_py_path_=os.path.join(currentDir, "simplep
         # 如果修改过，不在修改
         if not content.__contains__(old_URLS):
             return
-        content.replace(old_URLS, new_URLS)
+        content = content.replace(old_URLS, new_URLS)
 
     with open(report_html_py_path_, 'w') as f:
         f.write(content)
