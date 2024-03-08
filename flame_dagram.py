@@ -120,7 +120,6 @@ def start_record(pid_, duration=10, output_simpleperf_file_name_=os.path.join("/
     cmd = "adb shell /data/local/tmp/simpleperf record -p {}  --duration  {}  -o {} --call-graph fp".format(pid_,
                                                                                                             duration,
                                                                                                             remote_simpleperf_data_path_on_device)
-    print(cmd)
     exec_cmd(cmd)
     print("火焰图成功抓取")
 
