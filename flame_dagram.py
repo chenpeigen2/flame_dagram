@@ -61,6 +61,17 @@ local_out_out_svg = os.path.join(currentDir, "result/out.svg")
 local_perf_data_path_copy = os.path.join(currentDir, "simpleperf/{}".format(perf_data_name))
 
 
+# 每次使用前会自动拉取线上最新代码
+def check_update_flame_dagram_if_need():
+    # 文件存在，执行更新
+    try:
+        print("正在检查并更新 flame_dagram 库")
+        cmd = "git pull"
+        exec_cmd(cmd)
+    except Exception as e:
+        print("flame_dagram更新失败")
+
+
 # 下载 NDK simpleperf 库，你也可以替换成NDK路径
 def check_and_clone_simpleperf_if_need():
     git_file = os.path.join(currentDir, "simpleperf/.git")
@@ -254,7 +265,9 @@ def generate_out_svg(flamegraph_pl_path_=flamegraph_pl_path, local_out_folded_pa
 
 def clear_all_tmp_data(folder_path=result_dir):
     try:
-        shutil.rmtree(folder_path)
+        folder = os.path.exists(folder_path)
+        if folder:
+            shutil.rmtree(folder_path)
         print('清空本地临时文件')  # Folder and its content removed
     except BaseException as err:
         print('清空本地临时文件遇到问题', err)
@@ -311,6 +324,7 @@ def config_form_init(init_config_file_path_=init_config_file_path):
 
 
 if __name__ == '__main__':
+    check_update_flame_dagram_if_need()
     config_form_init()
     print("配置成功，包名 {} ， 记录时长 {}".format(package_name, record_duration))
 
